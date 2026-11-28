@@ -1,3 +1,21 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Arabic font
+        run: |
+          mkdir -p fonts
+          curl -fL -o fonts/Amiri-Regular.ttf "https://github.com/google/fonts/raw/main/ofl/amiri/Amiri-Regular.ttf" || rm -f fonts/Amiri-Regular.ttf
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -13,9 +31,6 @@
 
       - name: Build APK
         run: buildozer -v android debug
-
-      - name: Find APK
-        run: find bin -name "*.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
